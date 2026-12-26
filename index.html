@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavik Prajapati | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    body {
+      background-color: #0b0d13;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass {
+      background: rgba(11, 13, 19, 0.88);
+      backdrop-filter: blur(12px);
+    }
+
+    .bento-card {
+      background-color: #11131a;
+      border: 1px solid rgba(51, 65, 85, 0.55);
+      border-radius: 1rem;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -15px rgba(56, 189, 248, 0.15);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #818cf8 0%, #38bdf8 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #34d399;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .nav-link.active {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 w-full z-50 glass border-b border-slate-800/70">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#home" class="text-lg font-extrabold tracking-tight text-white">
+        Bhavik<span class="text-sky-400">.dev</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#about" class="nav-link hover:text-sky-400 transition">About</a>
+        <a href="#skills" class="nav-link hover:text-sky-400 transition">Skills</a>
+        <a href="#projects" class="nav-link hover:text-sky-400 transition">Projects</a>
+        <a href="#education" class="nav-link hover:text-sky-400 transition">Education</a>
+        <a href="#certificates" class="nav-link hover:text-sky-400 transition">Certificates</a>
+        <a href="#contact" class="nav-link hover:text-sky-400 transition">Contact</a>
+        <div class="flex items-center gap-3 pl-3 border-l border-slate-800">
+          <a href="https://github.com/Bbp2292" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="text-slate-300 hover:text-white text-base transition">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/bhavik-prajapati9556" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn" class="text-slate-300 hover:text-sky-400 text-base transition">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        </div>
+        <a href="Bhavik_Resume_ML2.pdf" download
+          class="px-4 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+          Resume <i class="fa-solid fa-arrow-down text-[10px]"></i>
+        </a>
+      </nav>
+
+      <button id="menuBtn" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-white text-xl p-1">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#11131a] border-t border-slate-800 px-5 py-4 space-y-2.5 text-sm">
+      <a href="#about" class="block text-slate-300 hover:text-sky-400 py-1">About</a>
+      <a href="#skills" class="block text-slate-300 hover:text-sky-400 py-1">Skills</a>
+      <a href="#projects" class="block text-slate-300 hover:text-sky-400 py-1">Projects</a>
+      <a href="#education" class="block text-slate-300 hover:text-sky-400 py-1">Education</a>
+      <a href="#certificates" class="block text-slate-300 hover:text-sky-400 py-1">Certificates</a>
+      <a href="#contact" class="block text-slate-300 hover:text-sky-400 py-1">Contact</a>
+      <div class="flex gap-3 pt-3 border-t border-slate-800">
+        <a href="https://github.com/Bbp2292" target="_blank" rel="noopener noreferrer"
+          class="flex-1 text-center py-2 rounded-lg bg-slate-800/80 text-slate-200 text-xs font-medium">
+          <i class="fa-brands fa-github mr-1.5"></i> GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/bhavik-prajapati9556" target="_blank" rel="noopener noreferrer"
+          class="flex-1 text-center py-2 rounded-lg bg-slate-800/80 text-sky-400 text-xs font-medium">
+          <i class="fa-brands fa-linkedin mr-1.5"></i> LinkedIn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-28 pb-16 px-5">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-5 text-center md:text-left order-2 md:order-1">
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Open to Internships &amp; Entry-Level Roles
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
+          Hi, I'm <span class="gradient-text">Bhavik B. Prajapati</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 font-medium">
+          Full-Stack Developer &bull; MSc IT (AI &amp; ML) Student
+        </p>
+
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto md:mx-0 leading-relaxed">
+          Building useful web applications and practical AI solutions while working towards becoming a Generative AI
+          &amp; LLM Engineer.
+        </p>
+
+        <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-1">
+          <a href="#projects"
+            class="px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition inline-flex items-center gap-2">
+            View Projects <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+          <a href="https://github.com/Bbp2292" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-[#11131a] hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold text-sm transition inline-flex items-center gap-2">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/bhavik-prajapati9556" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-[#11131a] hover:bg-slate-800 border border-slate-700/80 text-sky-400 font-semibold text-sm transition inline-flex items-center gap-2">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile Photo -->
+      <div class="md:col-span-5 flex justify-center order-1 md:order-2">
+        <div class="relative">
+          <div
+            class="w-48 h-48 sm:w-60 sm:h-60 rounded-full p-1 bg-gradient-to-tr from-indigo-500 via-sky-400 to-emerald-400 shadow-2xl shadow-sky-500/10">
+            <div
+              class="w-full h-full rounded-full overflow-hidden bg-[#11131a] border-4 border-[#0b0d13] flex items-center justify-center">
+              <img src="photo.jpeg" alt="Bhavik Prajapati" class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden flex-col items-center justify-center text-slate-500">
+                <i class="fa-solid fa-user text-5xl text-sky-400/70 mb-2"></i>
+                <span class="text-xs">Add photo.jpeg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / About Section -->
+  <section id="about" class="py-16 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto space-y-5">
+      <div class="mb-8">
+        <p class="section-tag">01 / About</p>
+        <h2 class="section-title">About <span class="gradient-text">me</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 items-stretch">
+        <!-- Left Card: Bio, Badges & Resume -->
+        <div class="bento-card overflow-hidden flex flex-col justify-between">
+          <div class="h-1 w-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400"></div>
+          <div class="p-6 sm:p-7 flex flex-col justify-between flex-1 space-y-6">
+            <div class="space-y-4">
+              <h3 class="text-xl sm:text-2xl font-bold leading-snug text-white">
+                Building software today, exploring <span class="gradient-text">AI</span> for tomorrow.
+              </h3>
+              <p class="text-slate-400 text-sm sm:text-[15px] leading-relaxed">
+                I completed my B.Sc. in Computer Applications &amp; Information Technology and am currently pursuing an
+                M.Sc. in IT (AI &amp; ML). I enjoy turning ideas into working applications and learning through hands-on
+                projects. My long-term goal is to become a skilled Full-Stack &amp; AI Engineer.
+              </p>
+            </div>
+
+            <div class="space-y-5 pt-2 border-t border-slate-800/70">
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-200 pt-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80">🎓 MSc IT (AI &amp;
+                  ML)</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80">💻 Full-Stack
+                  Projects</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80">🤖 Python &amp; AI
+                  Focus</span>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <a href="Bhavik_Resume_ML2.pdf" target="_blank"
+                  class="px-5 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
+                  View Resume <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+                <!-- <a href="Bhavik_Resume_ML2.pdf" download
+                  class="px-5 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5">
+                  Download PDF <i class="fa-solid fa-arrow-down text-[11px]"></i>
+                </a> -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Interactive Code Card -->
+        <div class="bento-card overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-900/80 border-b border-slate-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span class="ml-2 font-mono text-[11px] text-slate-400">developer.py</span>
+            </div>
+            <button id="copyCodeBtn" onclick="copyDeveloperCode()"
+              class="text-[11px] font-mono text-slate-400 hover:text-sky-400 transition inline-flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex items-center">
+            <pre id="developerCode"
+              class="font-mono text-xs sm:text-sm leading-7 overflow-x-auto text-slate-300 w-full"><code><span class="text-rose-400">class</span> <span class="text-sky-400">Developer</span>:
+    name     = <span class="text-emerald-400">"Bhavik Prajapati"</span>
+    degree   = <span class="text-emerald-400">"MSc IT (AI &amp; ML)"</span>
+    stack    = [<span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"Django"</span>, <span class="text-emerald-400">"PHP"</span>]
+    learning = [<span class="text-emerald-400">"ML"</span>, <span class="text-emerald-400">"Deep Learning"</span>]
+    goal     = <span class="text-emerald-400">"Full-Stack &amp; AI Engineer"</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 3 Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="bento-card py-6 px-6 text-center">
+          <div class="text-3xl font-extrabold text-sky-400">2</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Projects</div>
+        </div>
+        <div class="bento-card py-6 px-6 text-center">
+          <div class="text-3xl font-extrabold text-emerald-400">1</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Certificate</div>
+        </div>
+        <div class="bento-card py-6 px-6 text-center">
+          <div class="text-3xl font-extrabold text-indigo-400">AI/ML</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Learning Focus</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Skills Section -->
+  <section id="skills" class="py-16 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="section-tag">02 / Skills</p>
+        <h2 class="section-title">My tech <span class="gradient-text">toolbox</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Web Development -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div
+              class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">Web Development</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-200">
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">Python</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">PHP</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">Flask</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">Django</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">HTML5</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">CSS3</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">JavaScript</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-sky-400/60 transition">Bootstrap</span>
+          </div>
+        </div>
+
+        <!-- Data & AI/ML -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">Data &amp; AI/ML</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-200">
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">NumPy</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">Pandas</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">Matplotlib</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">TensorFlow</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">ML
+              Basics</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">Regression</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">GenAI
+              (Learning)</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-emerald-400/60 transition">LLMs
+              (Learning)</span>
+          </div>
+        </div>
+
+        <!-- DB, APIs & Tools -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-5">
+            <div
+              class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">DB, APIs &amp; Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-200">
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">MySQL</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">PostgreSQL</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">SQLite</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">REST
+              APIs</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">JWT</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">Swagger
+              UI</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">Git</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">GitHub</span>
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 hover:border-indigo-400/60 transition">Render</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Featured Projects Section -->
+  <section id="projects" class="py-16 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="section-tag">03 / Projects</p>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- Project 1: EMS Portal -->
+        <div class="bento-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div
+                class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <span
+                class="text-xs font-medium text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/30">Django</span>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">EMS Portal</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Role-based Education Management System for Admins, Teachers, and Students featuring multi-class
+                attendance logs, subject-wise marks analytics, and fee reminders.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-slate-300">
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Python</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Django</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Bootstrap 5</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Chart.js</span>
+            </div>
+          </div>
+          <button onclick="openProjectModal('ems')"
+            class="w-full py-2.5 rounded-full bg-sky-500/10 hover:bg-sky-500 hover:text-slate-950 text-sky-400 text-xs sm:text-sm font-semibold border border-sky-500/30 transition inline-flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-circle-info"></i> View Details
+          </button>
+        </div>
+
+        <!-- Project 2: Online Computer Shop -->
+        <div class="bento-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div
+                class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-desktop"></i>
+              </div>
+              <span
+                class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">PHP
+                / MySQL</span>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Online Computer Shop</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Full-stack e-commerce web application with user authentication, multi-image product gallery, shopping
+                cart, order tracking, and admin inventory management.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-slate-300">
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">PHP</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">MySQL</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">HTML5</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">JavaScript</span>
+            </div>
+          </div>
+          <button onclick="openProjectModal('shop')"
+            class="w-full py-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 text-xs sm:text-sm font-semibold border border-emerald-500/30 transition inline-flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-circle-info"></i> View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Education Section -->
+  <section id="education" class="py-16 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="section-tag">04 / Education</p>
+        <h2 class="section-title">My <span class="gradient-text">journey</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- M.Sc. IT -->
+        <div class="bento-card overflow-hidden">
+          <div class="h-1 w-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400"></div>
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div
+                class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold uppercase tracking-wide">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Currently pursuing
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                M.Sc. IT (Artificial Intelligence &amp; Machine Learning)
+              </h3>
+              <p class="text-sm text-slate-400 mt-2 flex items-start gap-2">
+                <i class="fa-solid fa-building-columns text-sky-400 mt-1 text-xs"></i>
+                <span>Ganpat University, Mehsana, Gujarat</span>
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/70 flex flex-wrap gap-2 text-xs text-slate-300">
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Postgraduate</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">AI &amp; ML</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- B.Sc. (CA & IT) -->
+        <div class="bento-card overflow-hidden">
+          <div class="h-1 w-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400"></div>
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div
+                class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[11px] font-semibold uppercase tracking-wide">
+                <i class="fa-solid fa-circle-check text-[10px]"></i>
+                Completed
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                B.Sc. (CA &amp; IT)
+              </h3>
+              <p class="text-sm text-slate-400 mt-2 flex items-start gap-2">
+                <i class="fa-solid fa-building-columns text-indigo-400 mt-1 text-xs"></i>
+                <span>Hemchandracharya North Gujarat University, Patan, Gujarat</span>
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/70 flex flex-wrap gap-2 text-xs text-slate-300">
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Undergraduate</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Web Dev</span>
+              <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80">Database</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Certifications Section -->
+  <section id="certificates" class="py-16 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="section-tag">05 / Certifications</p>
+        <h2 class="section-title">Proof of <span class="gradient-text">learning</span></h2>
+      </div>
+
+      <div class="bento-card p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+        <!-- Certificate Image Preview (Click to Open) -->
+        <div onclick="openCertModal('Research.jpeg')"
+          class="w-full md:w-[320px] shrink-0 rounded-xl overflow-hidden border border-slate-700/80 cursor-pointer group relative bg-slate-900">
+          <img src="Research.jpeg" alt="Research Conclave Participation Certificate"
+            class="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x420/11131a/38bdf8?text=Image+Not+Found';" />
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-400/50 text-emerald-400 text-xs font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge
+            </span>
+          </div>
+        </div>
+
+        <!-- Certificate Details -->
+        <div class="flex-1 space-y-4 text-left w-full">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
+              Research Conclave Participation
+            </h3>
+            <p class="text-sm sm:text-[15px] text-slate-400 leading-relaxed">
+              Participation certificate awarded by Ganpat University for presenting at the Research Conclave.
+            </p>
+          </div>
+
+          <div class="space-y-1.5 text-sm text-slate-300 pt-1">
+            <p><strong class="text-white">Institution:</strong> Ganpat University</p>
+            <p><strong class="text-white">Year:</strong> 2026</p>
+            <p><strong class="text-white">Type:</strong> Participation</p>
+          </div>
+
+          <div class="pt-1">
+            <button onclick="openCertModal('Research.jpeg')"
+              class="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition inline-flex items-center gap-2 cursor-pointer">
+              Click image to enlarge <i class="fa-solid fa-expand text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / Contact Section -->
+  <section id="contact" class="py-16 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="section-tag">06 / Contact</p>
+        <h2 class="section-title">Get in <span class="gradient-text">touch</span></h2>
+      </div>
+
+      <div class="bento-card overflow-hidden">
+        <div class="h-1 w-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400"></div>
+        <div class="p-6 sm:p-8 space-y-6">
+
+          <!-- Top Header + Icon Buttons -->
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/70">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Send a message</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Open to internships, entry-level roles, and
+                collaborations.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="mailto:bhavikprajapati9556@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Bhavik,%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
+                aria-label="Email"
+                class="px-4 py-2 rounded-full bg-sky-500/10 hover:bg-sky-500 hover:text-slate-950 border border-sky-500/30 text-sky-400 text-xs font-semibold transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-envelope"></i> Email
+              </a>
+              <a href="https://github.com/Bbp2292" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                class="px-4 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition inline-flex items-center gap-2">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/bhavik-prajapati9556" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="px-4 py-2 rounded-full bg-indigo-500/10 hover:bg-indigo-500 hover:text-white border border-indigo-500/30 text-indigo-400 text-xs font-semibold transition inline-flex items-center gap-2">
+                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form (No API Key Needed — Powered by FormSubmit) -->
+          <form id="contactForm" action="https://formsubmit.co/bhavikprajapati9556@gmail.com" method="POST"
+            class="space-y-4">
+            <input type="hidden" name="_subject" value="New Message from Bhavik.dev Portfolio" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-xs font-medium text-slate-400 mb-1.5">Your Name</label>
+                <input id="contactName" name="name" type="text" required placeholder="Enter your name"
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#0b0d13] border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition" />
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-xs font-medium text-slate-400 mb-1.5">Your Email</label>
+                <input id="contactEmail" name="email" type="email" required placeholder="Enter your email"
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#0b0d13] border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-xs font-medium text-slate-400 mb-1.5">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" required placeholder="Write your message..."
+                class="w-full px-4 py-2.5 rounded-xl bg-[#0b0d13] border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <p id="formToast" class="hidden text-xs text-emerald-400"></p>
+              <button type="submit" id="submitBtn"
+                class="sm:ml-auto px-7 py-2.5 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 hover:opacity-95 text-slate-950 font-semibold text-sm transition cursor-pointer inline-flex items-center justify-center gap-2">
+                Send Message <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-7 px-5 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; <span id="year"></span> Bhavik Prajapati. All rights reserved.</p>
+      <div class="flex items-center gap-5 text-base">
+        <a href="https://github.com/Bbp2292" target="_blank" rel="noopener noreferrer"
+          class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/bhavik-prajapati9556" target="_blank" rel="noopener noreferrer"
+          class="hover:text-sky-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:bhavikprajapati9556@gmail.com" class="hover:text-sky-400 transition"><i
+            class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="projectModal"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="bg-[#11131a] border border-slate-700/80 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProjectModal()" aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3.5 mb-5 pr-8">
+        <div id="pmIconBox" class="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0"></div>
+        <div>
+          <span id="pmCategory" class="text-[11px] font-semibold uppercase tracking-wider text-sky-400"></span>
+          <h3 id="pmTitle" class="text-xl sm:text-2xl font-bold text-white leading-tight"></h3>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Project Overview</h4>
+        <p id="pmOverview" class="text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <div class="mb-5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Key Features &amp; Modules</h4>
+        <ul id="pmFeatures" class="space-y-2 text-sm text-slate-300"></ul>
+      </div>
+
+      <div class="mb-6">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Technologies Used</h4>
+        <div id="pmTags" class="flex flex-wrap gap-2 text-xs"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800/80 flex justify-end">
+        <button onclick="closeProjectModal()"
+          class="px-6 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Close Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Fullscreen Modal -->
+  <div id="certModal"
+    class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button onclick="closeCertModal()" aria-label="Close certificate preview"
+      class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-lg transition">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="certModalImg" src="" alt="Certificate Full View"
+      class="max-w-full max-h-[88vh] rounded-xl border border-slate-700 shadow-2xl object-contain" />
+  </div>
+
+  <!-- Main Script -->
+  <script>
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Active Navbar Link Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // Copy Developer Code
+    function copyDeveloperCode() {
+      const codeText = document.getElementById('developerCode').innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const btn = document.getElementById('copyCodeBtn');
+        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> Copied';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+        }, 1800);
+      });
+    }
+
+    // Contact Form (Simple & Working via FormSubmit)
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const toast = document.getElementById('formToast');
+      const btn = document.getElementById('submitBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin text-xs"></i>';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/bhavikprajapati9556@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+
+        if (res.ok) {
+          toast.className = 'text-xs text-emerald-400';
+          toast.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Message sent! I will reply soon.';
+          form.reset();
+        } else {
+          toast.className = 'text-xs text-rose-400';
+          toast.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Could not send. Please try again.';
+        }
+      } catch {
+        toast.className = 'text-xs text-rose-400';
+        toast.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Network error. Check your internet.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane text-xs"></i>';
+      }
+    });
+
+    // Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Project Details Modal
+    const projectData = {
+      ems: {
+        title: "EMS Portal (Education Management System)",
+        category: "Django Full-Stack Web App",
+        icon: "fa-graduation-cap",
+        iconClass: "bg-sky-500/10 border border-sky-500/20 text-sky-400",
+        overview: "A role-based Education Management System built with Python and Django to digitize school/college administration. It separates workflows for Admins, Teachers, and Students with secure authentication, real-time analytics dashboards, and automated fee reminders.",
+        features: [
+          "Role-based login portals for Admin, Teacher, and Student accounts",
+          "Multi-class and subject management (e.g., 10th-A, 10th-B, 11th-A)",
+          "Attendance marking with Attendance Logs & Analytics charts",
+          "Class & subject-wise examination results and marks tracking",
+          "Fees Management module with automated email fee reminders",
+          "Mobile-responsive dark UI built with Bootstrap 5 and Chart.js",
+          "Production-ready environment configuration (.env & database settings)"
+        ],
+        tags: ["Python", "Django", "Bootstrap 5", "Chart.js", "PostgreSQL / SQLite", "HTML5", "CSS3", "JavaScript"]
+      },
+      shop: {
+        title: "Online Computer Shop System",
+        category: "PHP & MySQL E-Commerce Web App",
+        icon: "fa-desktop",
+        iconClass: "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400",
+        overview: "A complete full-stack e-commerce web application developed in PHP and MySQL for browsing, buying, and managing computer hardware and accessories. Designed with separate customer and admin workflows for smooth shopping and inventory control.",
+        features: [
+          "Secure user registration, login, and session-based authentication",
+          "Product catalog with multi-image gallery and detailed specifications",
+          "Dynamic shopping cart with quantity updates and order total calculation",
+          "Checkout and live order tracking status for customers",
+          "Admin panel to add, update, or remove products and manage inventory",
+          "Admin order management dashboard to process and update customer orders",
+          "Clean, responsive layout compatible with desktop and mobile screens"
+        ],
+        tags: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "Bootstrap 5"]
+      }
+    };
+
+    function openProjectModal(key) {
+      const p = projectData[key];
+      if (!p) return;
+
+      const iconBox = document.getElementById('pmIconBox');
+      iconBox.className = `w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 ${p.iconClass}`;
+      iconBox.innerHTML = `<i class="fa-solid ${p.icon}"></i>`;
+
+      document.getElementById('pmCategory').textContent = p.category;
+      document.getElementById('pmTitle').textContent = p.title;
+      document.getElementById('pmOverview').textContent = p.overview;
+
+      document.getElementById('pmFeatures').innerHTML = p.features.map(f => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-check text-emerald-400 mt-1 text-xs shrink-0"></i>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('pmTags').innerHTML = p.tags.map(t => `
+        <span class="px-3 py-1 rounded-full bg-slate-800/90 text-slate-200 border border-slate-700/80">${t}</span>
+      `).join('');
+
+      document.getElementById('projectModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Certificate Modal
+    function openCertModal(imgSrc) {
+      document.getElementById('certModalImg').src = imgSrc;
+      document.getElementById('certModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      document.getElementById('certModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals on backdrop click or Escape key
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    });
+    document.getElementById('certModal').addEventListener('click', (e) => {
+      if (e.target.id === 'certModal') closeCertModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeCertModal();
+      }
+    });
+  </script>
+</body>
+
+</html> 
